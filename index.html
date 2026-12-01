@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#5b4bd8">
+<title>BITANDO · Adivinanza secreta</title>
+<style>
+:root{--ink:#25233a;--muted:#6e6b80;--brand:#5b4bd8;--brand2:#8175f2;--soft:#f1efff;--line:#e6e3f0;--bg:#f8f7fc;--good:#19794b;--goodbg:#e8f7ef;--bad:#a33b42;--badbg:#fff0f0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+button,input,select{font:inherit}
+button{cursor:pointer}
+header{background:linear-gradient(125deg,#5142c8,#8175f2);color:white;padding:22px 18px}
+.head{max-width:960px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-weight:850;letter-spacing:.06em;font-size:1.15rem}
+.tag{font-size:.88rem;opacity:.9}
+main{max-width:900px;margin:28px auto;padding:0 16px 44px}
+.panel{background:white;border:1px solid var(--line);border-radius:22px;padding:clamp(18px,4vw,30px);box-shadow:0 8px 28px #29204a0b;margin-bottom:18px}
+h1{font-size:clamp(1.8rem,5vw,2.5rem);line-height:1.12;margin:0 0 8px}
+h2{font-size:1.25rem;margin:0 0 12px}
+p{margin:7px 0;color:var(--muted)}
+.small{font-size:.88rem;color:var(--muted)}
+.kicker{font-size:.78rem;font-weight:800;letter-spacing:.1em;color:var(--brand);text-transform:uppercase}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.field{display:flex;flex-direction:column;gap:6px;flex:1;min-width:210px}
+label{font-weight:650;font-size:.94rem}
+select,input[type=text],input[type=file]{width:100%;padding:12px 13px;border:1px solid #d8d5e5;border-radius:12px;background:#fff;color:var(--ink)}
+input:focus,select:focus,button:focus-visible{outline:3px solid #bdb6ff;outline-offset:2px}
+.btn{border:0;border-radius:13px;padding:12px 18px;font-weight:750;background:var(--brand);color:#fff;transition:transform .15s,background .15s}
+.btn:hover{background:#4839bf;transform:translateY(-1px)}
+.btn.secondary{background:var(--soft);color:var(--brand)}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.danger{background:#fff0f0;color:#96383e}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.choice{display:flex;gap:10px;align-items:flex-start;padding:13px;border:1px solid var(--line);border-radius:13px;flex:1;min-width:220px}
+.choice input{margin-top:5px;accent-color:var(--brand)}
+.hidden{display:none!important}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.counter{background:var(--soft);color:var(--brand);font-weight:800;padding:7px 12px;border-radius:99px}
+.riddle{font-size:clamp(1.45rem,4vw,2.1rem);font-weight:750;line-height:1.3;margin:18px 0 22px;color:#292642}
+.answerbox{display:flex;gap:9px;flex-wrap:wrap}
+.answerbox input{flex:1;min-width:180px;font-size:1.05rem}
+.hints{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}
+.hint{background:#f5f3ff;border:1px solid #e4e0ff;border-radius:13px;padding:12px 14px;color:#4c438f}
+.feedback{padding:13px 15px;border-radius:13px;margin-top:14px;font-weight:700}
+.feedback.good{background:var(--goodbg);color:var(--good)}
+.feedback.bad{background:var(--badbg);color:var(--bad)}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}
+.stat{flex:1;min-width:120px;background:#f7f6fb;border-radius:14px;padding:13px}
+.stat strong{display:block;font-size:1.55rem;color:var(--brand)}
+.stat span{font-size:.84rem;color:var(--muted)}
+.status{font-size:.9rem;padding:8px 11px;border-radius:99px;background:#f1eff7;color:#5e5a70}
+.status.connected{background:var(--goodbg);color:var(--good)}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:10px}
+hr{border:0;border-top:1px solid var(--line);margin:22px 0}
+details{border:1px solid var(--line);border-radius:13px;padding:12px 14px}
+summary{font-weight:700;cursor:pointer}
+.code-note{font-size:.9rem;background:#f7f6fb;border-radius:12px;padding:12px;color:#5d5970}
+@media(max-width:560px){.head{align-items:flex-start;flex-direction:column}.panel{border-radius:17px}.answerbox{flex-direction:column}.answerbox .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="head"><div><div class="brand">BITANDO</div><div class="tag">Aprender. Crear. Jugar.</div></div><div class="tag">Una colección de desafíos para pensar y descubrir</div></div></header>
+<main>
+<section id="setup" class="panel">
+  <div class="kicker">Juego 02 · Micro:bit</div>
+  <h1>Adivinanza secreta</h1>
+  <p>Leé, pensá, pedí pistas si las necesitás y escribí tu respuesta. ¡A jugar!</p>
+  <hr>
+  <h2>Prepará la partida</h2>
+  <div class="row">
+    <div class="field"><label for="collection">Colección de adivinanzas</label>
+      <select id="collection"><option value="base">Colección BITANDO · 10 adivinanzas</option><option value="custom" disabled>Mi colección cargada</option></select>
+    </div>
+    <div class="field"><label for="order">Orden de aparición</label>
+      <select id="order"><option value="sequential">En orden</option><option value="random">Aleatoriamente, sin repetir</option></select>
+    </div>
+  </div>
+  <div style="margin-top:18px">
+    <label>¿Cómo querés jugar?</label>
+    <div class="row" style="margin-top:8px">
+      <label class="choice"><input type="radio" name="mode" value="screen" checked><span><strong>Desde la pantalla</strong><br><span class="small">Usá los botones del juego y el teclado.</span></span></label>
+      <label class="choice"><input type="radio" name="mode" value="micro"><span><strong>Con Micro:bit</strong><br><span class="small">Controlá la partida con la placa conectada por USB.</span></span></label>
+    </div>
+  </div>
+  <div id="microSetup" class="hidden" style="margin-top:14px">
+    <button id="connect" class="btn secondary" type="button">Conectar Micro:bit por USB</button>
+    <span id="serialStatus" class="status">Placa no conectada</span>
+    <p class="small">Necesitás usar un navegador compatible con Web Serial, como Chrome o Edge en una computadora, y tener cargado en la placa el programa de Micro:bit de esta aplicación.</p>
+  </div>
+  <hr>
+  <details>
+    <summary>Usar una planilla con mis propias adivinanzas</summary>
+    <p>Descargá la planilla de ejemplo, completá una adivinanza por fila y después subila. La plantilla está en Excel (.xlsx), con una hoja de instrucciones y otra para cargar los datos. También podés subir archivos CSV.</p>
+    <div class="code-note" style="margin:12px 0">
+      <strong>¿Cómo completar la planilla?</strong>
+      <ul style="margin:8px 0 0;padding-left:22px">
+        <li>Escribí una adivinanza en cada fila de la columna <strong>Adivinanza</strong>.</li>
+        <li>En <strong>Respuesta correcta</strong>, ingresá la solución.</li>
+        <li>Completá <strong>Pista 1</strong> y <strong>Pista 2</strong> si querés ofrecer ayudas. Son opcionales.</li>
+        <li>Podés agregar todas las filas que necesites. No dejes filas vacías entre las adivinanzas.</li>
+        <li>No cambies los nombres de los encabezados. El orden de las columnas sí se puede modificar.</li>
+      </ul>
+    </div>
+    <div class="row" style="margin:12px 0">
+      <button id="template" class="btn secondary" type="button">Descargar plantilla CSV</button>
+      <div class="field"><label for="csvFile">Subir mi planilla Excel o CSV</label><input id="csvFile" type="file" accept=".xlsx,.xls,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></div>
+    </div>
+    <div id="uploadMessage" class="small" aria-live="polite">Todavía no cargaste una colección propia.</div>
+    <button id="useBase" class="btn ghost hidden" type="button">Volver a la colección BITANDO</button>
+    <div class="code-note">La planilla se procesa en tu navegador. No se envía a un servidor ni queda guardada en línea.</div>
+  </details>
+  <div class="row" style="margin-top:22px;justify-content:flex-end">
+    <button id="start" class="btn" type="button">¡Comenzar!</button>
+  </div>
+</section>
+
+<section id="game" class="panel hidden" aria-live="polite">
+  <div class="topline"><span class="kicker">Adivinanza secreta</span><span id="progress" class="counter">Adivinanza 1 de 10</span></div>
+  <div class="topline"><span id="modeLabel" class="small">Modalidad: pantalla</span><span id="microNumber" class="status hidden">Micro:bit · N.º 01</span></div>
+  <div id="riddleText" class="riddle"></div>
+  <div class="field">
+    <label for="answer">¿Cuál es tu respuesta?</label>
+    <div class="answerbox"><input id="answer" type="text" autocomplete="off" placeholder="Escribí tu respuesta..."><button id="check" class="btn" type="button">Comprobar</button></div>
+  </div>
+  <div class="hints">
+    <button id="hint1" class="btn secondary" type="button">Pista 1</button>
+    <button id="hint2" class="btn secondary" type="button">Pista 2</button>
+  </div>
+  <div id="hintArea" class="hint hidden" aria-live="polite"></div>
+  <div id="feedback" class="feedback hidden" aria-live="polite"></div>
+  <div class="stats">
+    <div class="stat"><strong id="correctCount">0</strong><span>Correctas</span></div>
+    <div class="stat"><strong id="playedCount">0</strong><span>Respondidas</span></div>
+    <div class="stat"><strong id="remainingCount">10</strong><span>Pendientes</span></div>
+  </div>
+  <div class="row" style="justify-content:space-between">
+    <button id="finish" class="btn danger" type="button">Finalizar juego</button>
+    <button id="next" class="btn" type="button">Siguiente adivinanza</button>
+  </div>
+  <p id="controlHelp" class="small" style="margin-top:15px">También podés pedir pistas y pasar a la siguiente adivinanza desde los botones de la pantalla.</p>
+</section>
+
+<section id="results" class="panel hidden" aria-live="polite">
+  <div class="kicker">Partida finalizada</div>
+  <h1>¡Buen trabajo!</h1>
+  <p>Este es el resultado de la partida.</p>
+  <div class="stats">
+    <div class="stat"><strong id="finalCorrect">0</strong><span>Respuestas correctas</span></div>
+    <div class="stat"><strong id="finalPlayed">0</strong><span>Respondidas</span></div>
+    <div class="stat"><strong id="finalPending">0</strong><span>Sin responder</span></div>
+  </div>
+  <p id="finalMessage"></p>
+  <div class="row" style="justify-content:flex-end;margin-top:20px"><button id="again" class="btn" type="button">Jugar otra vez</button></div>
+</section>
+</main>
+<footer>BITANDO · Aprender. Crear. Jugar.</footer>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script>
+"use strict";
+const baseRiddles = [
+ {n:1,q:"Tengo agujas y no sé coser. ¿Qué soy?",a:["reloj","un reloj"],h1:"Me encontrás en la pared o en tu muñeca.",h2:"Mis agujas señalan la hora."},
+ {n:2,q:"Tengo hojas y no soy árbol. Tengo historias y no hablo. ¿Qué soy?",a:["libro","un libro"],h1:"Me abrís para descubrir algo.",h2:"Mis páginas se pueden leer."},
+ {n:3,q:"Vuelo sin alas, lloro sin ojos. ¿Qué soy?",a:["nube","una nube"],h1:"Estoy en el cielo.",h2:"A veces traigo lluvia."},
+ {n:4,q:"Tengo cuatro patas, pero no puedo caminar. ¿Qué soy?",a:["mesa","una mesa"],h1:"Me encontrás en la cocina o en el aula.",h2:"Sobre mí podés apoyar cosas."},
+ {n:5,q:"De día me escondo y de noche brillo. ¿Qué soy?",a:["estrella","una estrella","las estrellas"],h1:"Estoy muy lejos, en el cielo.",h2:"Hay muchísimas y parecen pequeños puntos luminosos."},
+ {n:6,q:"Llevo mi casa a cuestas y camino muy despacito. ¿Quién soy?",a:["caracol","un caracol"],h1:"Soy un animal pequeño.",h2:"Tengo una concha en espiral."},
+ {n:7,q:"Cuanto más me sacás, más grande me vuelvo. ¿Qué soy?",a:["agujero","un agujero","hoyo","un hoyo"],h1:"Puedo estar en la tierra.",h2:"Si quitás tierra de mi interior, crezco."},
+ {n:8,q:"Tengo dientes y no como. ¿Qué soy?",a:["peine","un peine"],h1:"Me usás para arreglar tu cabello.",h2:"Mis dientes son finitos y están uno al lado del otro."},
+ {n:9,q:"Tengo cuello, pero no cabeza. ¿Qué soy?",a:["botella","una botella"],h1:"Puedo contener agua.",h2:"Por mi cuello sale lo que hay adentro."},
+ {n:10,q:"Siempre sube y nunca baja. ¿Qué es?",a:["edad","la edad","tu edad"],h1:"Aumenta con el paso del tiempo.",h2:"La celebrás en cada cumpleaños."}
+];
+let customRiddles=null, activeRiddles=baseRiddles, sequence=[], position=0, mode="screen", order="sequential";
+let correct=0, answered=0, finished=false, currentAnswered=false, shownHints=new Set();
+let port=null, reader=null, serialBuffer="", readLoopActive=false;
+
+const $=id=>document.getElementById(id);
+const normalize=s=>String(s||"").toLocaleLowerCase("es").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[¿?¡!.,;:'"()]/g,"").replace(/\s+/g," ").trim().replace(/^(el|la|los|las|un|una|unos|unas)\s+/,"");
+function setStatus(text,connected=false){$("serialStatus").textContent=text;$("serialStatus").classList.toggle("connected",connected)}
+function current(){return activeRiddles[sequence[position]]}
+function updateStats(){
+ $("correctCount").textContent=correct;$("playedCount").textContent=answered;
+ $("remainingCount").textContent=Math.max(0,activeRiddles.length-answered);
+}
+function showFeedback(text,kind){const f=$("feedback");f.textContent=text;f.className="feedback "+kind}
+function renderRiddle(){
+ if(finished)return;
+ const r=current();currentAnswered=false;shownHints=new Set();
+ $("progress").textContent=`Adivinanza ${position+1} de ${activeRiddles.length}`;
+ $("riddleText").textContent=r.q;$("answer").value="";$("answer").disabled=false;$("check").disabled=false;
+ $("hintArea").textContent="";$("hintArea").classList.add("hidden");
+ $("feedback").className="feedback hidden";$("hint1").disabled=!r.h1;$("hint2").disabled=!r.h2;
+ $("next").disabled=false;$("microNumber").textContent=`Micro:bit · N.º ${String(r.n).padStart(2,"0")}`;
+ updateStats();$("answer").focus();
+ if(mode==="micro")sendLed("N:"+String(r.n).padStart(2,"0"));
+}
+function showHint(which){
+ const r=current();const value=which===1?r.h1:r.h2;
+ if(!value){showFeedback("Esta adivinanza no tiene esa pista cargada.","bad");return}
+ shownHints.add(which);$("hintArea").textContent=`Pista ${which}: ${value}`;$("hintArea").classList.remove("hidden");
+}
+function checkAnswer(){
+ if(finished||currentAnswered)return;
+ const value=normalize($("answer").value);
+ if(!value){showFeedback("Primero escribí una respuesta.","bad");$("answer").focus();return}
+ currentAnswered=true;answered++;
+ const ok=current().a.some(a=>normalize(a)===value);
+ if(ok){correct++;showFeedback("¡Muy bien! ¡Respuesta correcta!","good")}
+ else{showFeedback("Esta vez no. La respuesta era: "+current().a[0]+".","bad")}
+ $("answer").disabled=true;$("check").disabled=true;$("hint1").disabled=true;$("hint2").disabled=true;
+ updateStats();
+}
+function nextRiddle(){
+ if(finished)return;
+ if(position>=sequence.length-1){finishGame();return}
+ position++;renderRiddle();
+}
+function finishGame(){
+ if(finished)return;finished=true;
+ $("game").classList.add("hidden");$("results").classList.remove("hidden");
+ $("finalCorrect").textContent=correct;$("finalPlayed").textContent=answered;
+ $("finalPending").textContent=activeRiddles.length-answered;
+ $("finalMessage").textContent=`Completaste ${answered} de ${activeRiddles.length} adivinanzas.`;
+ if(mode==="micro")sendLed("DONE");
+}
+function startGame(){
+ if(mode==="micro"&&!port){alert("Primero conectá la Micro:bit por USB.");return}
+ activeRiddles=$("collection").value==="custom"&&customRiddles?customRiddles:baseRiddles;
+ order=$("order").value;sequence=activeRiddles.map((_,i)=>i);
+ if(order==="random"){for(let i=sequence.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[sequence[i],sequence[j]]=[sequence[j],sequence[i]]}}
+ position=0;correct=0;answered=0;finished=false;
+ $("setup").classList.add("hidden");$("results").classList.add("hidden");$("game").classList.remove("hidden");
+ $("modeLabel").textContent=mode==="micro"?"Modalidad: Micro:bit + pantalla":"Modalidad: pantalla";
+ $("microNumber").classList.toggle("hidden",mode!=="micro");
+ $("controlHelp").textContent=mode==="micro"?"Sacudí la placa para cambiar de adivinanza. A y B muestran las pistas. A+B finaliza la partida. Escribí la respuesta en esta pantalla.":"Usá Pista 1 y Pista 2 cuando las necesites. Escribí la respuesta y avanzá con el botón Siguiente.";
+ $("next").classList.toggle("hidden",mode==="micro");
+ renderRiddle();
+ if(mode==="micro")sendLed("RIDDLE:"+String(current().n).padStart(2,"0"));
+}
+function restartSetup(){
+ $("results").classList.add("hidden");$("game").classList.add("hidden");$("setup").classList.remove("hidden");
+}
+function parseCSVRows(text){
+ const rows=[];let row=[],cell="",quoted=false;
+ text=text.replace(/^\uFEFF/,"");
+ for(let i=0;i<text.length;i++){
+  const c=text[i],n=text[i+1];
+  if(quoted){if(c==='"'&&n==='"'){cell+='"';i++}else if(c==='"'){quoted=false}else cell+=c}
+  else if(c==='"')quoted=true;
+  else if(c===","){row.push(cell);cell=""}
+  else if(c==="\n"){row.push(cell);rows.push(row);row=[];cell=""}
+  else if(c!=="\r")cell+=c;
+ }
+ row.push(cell);if(row.some(v=>String(v).trim()))rows.push(row);
+ return rows;
+}
+function rowsToRiddles(rows){
+ if(!rows.length)throw Error("La planilla está vacía.");
+ const headers=rows.shift().map(h=>String(h??"").toLocaleLowerCase("es").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,""));
+ const find=(...names)=>headers.findIndex(h=>names.includes(h));
+ const ix={
+  n:find("numero","n"),
+  q:find("adivinanza","pregunta","enunciado"),
+  a:find("respuestacorrecta","respuesta","solucion"),
+  h1:find("pista1","primerapista"),
+  h2:find("pista2","segundapista")
+ };
+ if(ix.q<0||ix.a<0)throw Error("No encontramos los encabezados obligatorios «Adivinanza» y «Respuesta correcta». Revisá que estén escritos en la primera fila de la hoja.");
+ const result=[];
+ rows.forEach((r,i)=>{
+  const cell=index=>index>=0?String(r[index]??"").trim():"";
+  const q=cell(ix.q),a=cell(ix.a);
+  if(!q&&!a)return;
+  if(!q||!a)throw Error(`Revisá la fila ${i+2}: cada adivinanza necesita texto y respuesta correcta.`);
+  const rawNumber=cell(ix.n);
+  result.push({n:rawNumber&&Number.isFinite(Number(rawNumber))?Number(rawNumber):result.length+1,q,a:[a],h1:cell(ix.h1),h2:cell(ix.h2)});
+ });
+ if(!result.length)throw Error("No encontramos adivinanzas completas en la planilla.");
+ return result;
+}
+function parseCSV(text){return rowsToRiddles(parseCSVRows(text))}
+async function parseSpreadsheet(file){
+ const ext=file.name.toLowerCase().split(".").pop();
+ if(ext==="csv")return parseCSV(await file.text());
+ if(ext==="xlsx"||ext==="xls"){
+  if(typeof XLSX==="undefined")throw Error("No se pudo cargar el lector de planillas Excel. Revisá tu conexión a Internet y volvé a intentarlo.");
+  const data=await file.arrayBuffer();
+  const workbook=XLSX.read(data,{type:"array"});
+  const sheetName=workbook.SheetNames.find(name=>name.toLocaleLowerCase("es").includes("adivin"))||workbook.SheetNames[0];
+  if(!sheetName)throw Error("El archivo no contiene ninguna hoja.");
+  const rows=XLSX.utils.sheet_to_json(workbook.Sheets[sheetName],{header:1,defval:"",raw:false});
+  return rowsToRiddles(rows.filter(r=>r.some(v=>String(v??"").trim())));
+ }
+ throw Error("Formato no compatible. Subí una planilla .xlsx o un archivo .csv.");
+}
+function downloadCSV(){
+ if(typeof XLSX==="undefined"){alert("No se pudo preparar la plantilla Excel. Revisá tu conexión a Internet y volvé a intentarlo.");return}
+ const wb=XLSX.utils.book_new();
+ const guide=[
+  ["BITANDO · ADIVINANZA SECRETA"],
+  ["Cómo completar tu colección de adivinanzas"],
+  ["1. En la hoja «Adivinanzas», escribí una adivinanza por fila."],
+  ["2. Completá la respuesta correcta. Es un dato obligatorio."],
+  ["3. Las pistas son opcionales. Podés completar una, las dos o ninguna."],
+  ["4. Podés agregar tantas filas como necesites. No dejes filas vacías entre los datos."],
+  ["5. No cambies los nombres de los encabezados. Podés cambiar las columnas de lugar: BITANDO las reconoce por su nombre."],
+  ["6. Cuando termines, guardá el archivo y cargalo en la aplicación."],
+  [""],
+  ["Importante: la aplicación procesa la planilla en tu dispositivo. El archivo no se envía a un servidor ni queda guardado en línea."]
+ ];
+ const wsGuide=XLSX.utils.aoa_to_sheet(guide);
+ wsGuide["!cols"]=[{wch:105}];
+ wsGuide["!rows"]=[{hpt:30},{hpt:26},{hpt:24},{hpt:24},{hpt:24},{hpt:24},{hpt:36},{hpt:24},{hpt:12},{hpt:36}];
+ XLSX.utils.book_append_sheet(wb,wsGuide,"Instrucciones");
+ const data=[
+  ["Adivinanza","Respuesta correcta","Pista 1","Pista 2"],
+  ["Tengo agujas y no sé coser. ¿Qué soy?","Reloj","Me encontrás en la pared o en tu muñeca.","Mis agujas señalan la hora."]
+ ];
+ const wsData=XLSX.utils.aoa_to_sheet(data);
+ wsData["!cols"]=[{wch:68},{wch:25},{wch:45},{wch:45}];
+ wsData["!rows"]=[{hpt:28},{hpt:54}];
+ wsData["!autofilter"]={ref:"A1:D2"};
+ XLSX.utils.book_append_sheet(wb,wsData,"Adivinanzas");
+ XLSX.writeFile(wb,"plantilla-adivinanzas-bitando.xlsx");
+}
+function csvEscape(v){return '"'+String(v??"").replace(/"/g,'""')+'"'}
+async function connectMicrobit(){
+ if(!("serial" in navigator)){alert("Este navegador no ofrece conexión USB mediante Web Serial. Probá con Chrome o Edge en una computadora.");return}
+ try{
+  port=await navigator.serial.requestPort();await port.open({baudRate:115200});
+  setStatus("Micro:bit conectada",true);$("connect").textContent="Micro:bit conectada";
+  readSerial();
+ }catch(e){port=null;setStatus("No se pudo conectar");alert("No se pudo conectar la placa. Revisá el cable USB y volvé a intentarlo.")}
+}
+async function readSerial(){
+ if(!port||readLoopActive)return;readLoopActive=true;const decoder=new TextDecoder();
+ try{reader=port.readable.getReader();while(true){const {value,done}=await reader.read();if(done)break;if(value){serialBuffer+=decoder.decode(value,{stream:true});let lines=serialBuffer.split(/\r?\n/);serialBuffer=lines.pop();for(const line of lines)handleSerial(line.trim())}}}
+ catch(e){setStatus("Conexión interrumpida");}
+ finally{try{reader.releaseLock()}catch(e){}reader=null;readLoopActive=false;port=null;$("connect").textContent="Conectar Micro:bit por USB";setStatus("Placa no conectada")}
+}
+function handleSerial(command){
+ if(!command)return;
+ if(command==="READY"){setStatus("Micro:bit conectada",true);return}
+ if(command==="SHAKE"){if(!$("game").classList.contains("hidden"))nextRiddle();return}
+ if(command==="A"){if(!$("game").classList.contains("hidden"))showHint(1);return}
+ if(command==="B"){if(!$("game").classList.contains("hidden"))showHint(2);return}
+ if(command==="AB"){if(!$("game").classList.contains("hidden"))finishGame();return}
+}
+async function sendLed(message){
+ if(!port||!port.writable)return;
+ try{
+  const writer=port.writable.getWriter();
+  await writer.write(new TextEncoder().encode(message+"\\n"));
+  writer.releaseLock();
+ }catch(e){setStatus("No se pudo enviar el número a la placa");}
+}
+$("collection").addEventListener("change",()=>{});
+document.querySelectorAll('input[name="mode"]').forEach(el=>el.addEventListener("change",e=>{
+ mode=e.target.value;$("microSetup").classList.toggle("hidden",mode!=="micro");
+}));
+$("connect").addEventListener("click",connectMicrobit);
+$("start").addEventListener("click",()=>{mode=document.querySelector('input[name="mode"]:checked').value;startGame()});
+$("check").addEventListener("click",checkAnswer);
+$("answer").addEventListener("keydown",e=>{if(e.key==="Enter")checkAnswer()});
+$("hint1").addEventListener("click",()=>showHint(1));$("hint2").addEventListener("click",()=>showHint(2));
+$("next").addEventListener("click",nextRiddle);$("finish").addEventListener("click",finishGame);
+$("again").addEventListener("click",restartSetup);
+$("template").addEventListener("click",downloadCSV);
+$("useBase").addEventListener("click",()=>{$("collection").value="base";$("collection").querySelector('[value="custom"]').disabled=true;$("useBase").classList.add("hidden");$("uploadMessage").textContent="Volviste a la colección BITANDO."});
+$("csvFile").addEventListener("change",async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{customRiddles=await parseSpreadsheet(file);const opt=$("collection").querySelector('[value="custom"]');opt.disabled=false;$("collection").value="custom";$("uploadMessage").textContent=`¡Planilla lista! Se cargaron ${customRiddles.length} adivinanzas. Revisá que las respuestas estén escritas correctamente.`;$("useBase").classList.remove("hidden")}
+ catch(err){customRiddles=null;$("uploadMessage").textContent="No se pudo cargar la planilla: "+err.message;alert("No se pudo cargar la planilla:\n"+err.message)}
+});
+if("serial" in navigator){navigator.serial.addEventListener("disconnect",()=>{port=null;setStatus("Placa desconectada");$("connect").textContent="Conectar Micro:bit por USB"})}
+</script>
+</body>
+</html>
