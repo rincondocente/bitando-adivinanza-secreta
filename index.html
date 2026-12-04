@@ -59,6 +59,15 @@ summary{font-weight:700;cursor:pointer}
 .code-note{font-size:.9rem;background:#f7f6fb;border-radius:12px;padding:12px;color:#5d5970}
 @media(max-width:560px){.head{align-items:flex-start;flex-direction:column}.panel{border-radius:17px}.answerbox{flex-direction:column}.answerbox .btn{width:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* Asistente de instalación y experiencia docente */
+.modal-backdrop{position:fixed;inset:0;background:#17142acc;display:flex;align-items:center;justify-content:center;padding:16px;z-index:1000}
+.modal-card{width:min(620px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:22px;padding:clamp(18px,4vw,28px);box-shadow:0 20px 70px #0003}
+.step-track{display:flex;gap:7px;margin:18px 0}.step-dot{height:7px;flex:1;border-radius:20px;background:#e6e3f0}.step-dot.active{background:var(--brand)}
+.step-visual{min-height:150px;background:#f5f3ff;border:1px dashed #c9c2ff;border-radius:16px;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;margin:16px 0;color:#5142c8}
+.step-copy{font-size:1.05rem;color:var(--ink);line-height:1.55}.step-actions{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+.experience{text-align:center}.experience .btn{margin-top:10px}
+
 </style>
 </head>
 <body>
@@ -86,7 +95,7 @@ summary{font-weight:700;cursor:pointer}
     </div>
   </div>
   <div id="microSetup" class="hidden" style="margin-top:14px">
-    <button id="connect" class="btn secondary" type="button">Conectar Micro:bit por USB</button>
+    <div class="row"><button id="connect" class="btn secondary" type="button">Conectar Micro:bit por USB</button><button id="openGuide" class="btn ghost" type="button">Preparar mi Micro:bit</button></div>
     <span id="serialStatus" class="status">Placa no conectada</span>
     <p class="small">Necesitás usar un navegador compatible con Web Serial, como Chrome o Edge en una computadora, y tener cargado en la placa el programa de Micro:bit de esta aplicación.</p>
   </div>
@@ -155,7 +164,27 @@ summary{font-weight:700;cursor:pointer}
   <p id="finalMessage"></p>
   <div class="row" style="justify-content:flex-end;margin-top:20px"><button id="again" class="btn" type="button">Jugar otra vez</button></div>
 </section>
+
+<section class="panel experience" aria-labelledby="experienceTitle">
+ <div class="kicker">Comunidad BITANDO</div>
+ <h2 id="experienceTitle">TU EXPERIENCIA TAMBIÉN NOS AYUDA</h2>
+ <p>¿Utilizaste Adivinanza Secreta en una actividad? Nos gustaría conocer tu experiencia. Tu participación es voluntaria.</p>
+ <a class="btn" href="https://forms.gle/h1zbSNPUZLYs8AkT6" target="_blank" rel="noopener">Compartir mi experiencia</a>
+</section>
+
 </main>
+
+<div id="installGuide" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+ <div class="modal-card">
+  <div class="topline"><span class="kicker">BITANDO · Preparación</span><button id="closeGuide" class="btn ghost" type="button" aria-label="Cerrar">Cerrar</button></div>
+  <h2 id="guideTitle">Preparar mi Micro:bit</h2>
+  <div class="step-track" aria-label="Progreso"><span class="step-dot active"></span><span class="step-dot"></span><span class="step-dot"></span><span class="step-dot"></span></div>
+  <div id="guideVisual" class="step-visual">Imagen oficial de Micro:bit + TIKO pendiente de incorporar</div>
+  <div id="guideCopy" class="step-copy" aria-live="polite"></div>
+  <div class="step-actions"><button id="guidePrev" class="btn ghost" type="button" disabled>Anterior</button><button id="guideNext" class="btn" type="button">Siguiente</button></div>
+ </div>
+</div>
+
 <footer>BITANDO · Aprender. Crear. Jugar.</footer>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script>
@@ -348,14 +377,38 @@ function handleSerial(command){
  if(command==="B"){if(!$("game").classList.contains("hidden"))showHint(2);return}
  if(command==="AB"){if(!$("game").classList.contains("hidden"))finishGame();return}
 }
+// Envía una línea terminada en salto de línea real para MakeCode.
 async function sendLed(message){
  if(!port||!port.writable)return;
  try{
   const writer=port.writable.getWriter();
-  await writer.write(new TextEncoder().encode(message+"\\n"));
+  await writer.write(new TextEncoder().encode(message+"\n"));
   writer.releaseLock();
  }catch(e){setStatus("No se pudo enviar el número a la placa");}
 }
+const guideSteps=[
+ {title:"1. Descargá el programa",text:'Abrí Microsoft MakeCode para Micro:bit. Allí pegá el programa de BITANDO · Adivinanza Secreta y elegí «Descargar» para obtener el archivo .hex. <a href="https://makecode.microbit.org/" target="_blank" rel="noopener">Abrir MakeCode</a>.'},
+ {title:"2. Conectá la placa",text:"Conectá la Micro:bit a la computadora con un cable USB que permita transferir datos. Esperá a que aparezca la unidad MICROBIT."},
+ {title:"3. Copiá el archivo",text:"Arrastrá el archivo .hex descargado a la unidad MICROBIT. Esperá a que termine la copia y la placa se reinicie."},
+ {title:"4. ¡Listo para jugar!",text:"Volvé a esta aplicación, elegí «Con Micro:bit» y conectá la placa por USB. Sacudí la Micro:bit para cambiar de adivinanza; A muestra la primera pista, B la segunda y A+B finaliza la partida. La respuesta se escribe en la pantalla."}
+];
+let guideIndex=0;
+function renderGuide(){
+ const step=guideSteps[guideIndex];
+ $("guideCopy").innerHTML=`<strong>${step.title}</strong><p>${step.text}</p>`;
+ document.querySelectorAll(".step-dot").forEach((dot,i)=>dot.classList.toggle("active",i<=guideIndex));
+ $("guidePrev").disabled=guideIndex===0;
+ $("guideNext").textContent=guideIndex===3?"¡Terminar!":"Siguiente";
+}
+function openGuide(){guideIndex=0;renderGuide();$("installGuide").classList.remove("hidden");}
+function closeGuide(){$("installGuide").classList.add("hidden");}
+$("openGuide").addEventListener("click",openGuide);
+$("closeGuide").addEventListener("click",closeGuide);
+$("guidePrev").addEventListener("click",()=>{if(guideIndex>0){guideIndex--;renderGuide();}});
+$("guideNext").addEventListener("click",()=>{if(guideIndex<3){guideIndex++;renderGuide();}else closeGuide();});
+$("installGuide").addEventListener("click",e=>{if(e.target===$("installGuide"))closeGuide();});
+renderGuide();
+
 $("collection").addEventListener("change",()=>{});
 document.querySelectorAll('input[name="mode"]').forEach(el=>el.addEventListener("change",e=>{
  mode=e.target.value;$("microSetup").classList.toggle("hidden",mode!=="micro");
