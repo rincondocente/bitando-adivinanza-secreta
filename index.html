@@ -66,7 +66,10 @@ summary{font-weight:700;cursor:pointer}
 .step-track{display:flex;gap:7px;margin:18px 0}.step-dot{height:7px;flex:1;border-radius:20px;background:#e6e3f0}.step-dot.active{background:var(--brand)}
 .step-visual{min-height:150px;background:#f5f3ff;border:1px dashed #c9c2ff;border-radius:16px;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;margin:16px 0;color:#5142c8}
 .step-copy{font-size:1.05rem;color:var(--ink);line-height:1.55}.step-actions{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
-.experience{text-align:center}.experience .btn{margin-top:10px}
+.experience{text-align:center;padding-top:clamp(24px,4vw,34px);padding-bottom:clamp(26px,4vw,36px)}
+.experience h2{margin-bottom:14px}
+.experience p{margin:0 auto;max-width:620px}
+.experience .btn{display:inline-block;margin-top:24px;text-decoration:none}
 
 
 /* BITANDO · Asistente común para preparar Micro:bit */
@@ -106,15 +109,17 @@ summary{font-weight:700;cursor:pointer}
 .help-options{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0}
 .help-options button{border:1px solid #d8d5e5;background:#faf9ff;color:#514b73;border-radius:20px;padding:8px 11px;font-size:12px;cursor:pointer}
 .help-answer{background:#f5f3ff;padding:12px;border-radius:10px;color:#514b73;font-size:13px;line-height:1.5}
-.footer-bitando{margin-top:22px;padding:18px 12px 10px;border-top:1px solid var(--line);text-align:center;color:#817b9d;font-size:12px;letter-spacing:0}
-.footer-logo{font-weight:bold;letter-spacing:3px;color:var(--brand);font-size:14px}
-.footer-tagline{margin:5px 0 9px;color:#6e6b80;font-size:12px}
-.footer-credit{font-size:12px;color:#514b73;margin:7px 0}
-.footer-ai{font-size:11px;color:#817b9d;margin:5px 0}
-.footer-links{display:flex;justify-content:center;gap:8px 17px;flex-wrap:wrap;margin:12px 0}
-.footer-links a,.footer-links button{color:var(--brand);text-decoration:none;font:inherit;font-size:12px;border:0;background:none;padding:0;cursor:pointer}
-.footer-copy{font-size:10px;color:#9691ad;margin-top:10px}
-.about-bitando{margin-top:16px;padding:13px;background:#f8f7fc;border-radius:12px;font-size:12px;line-height:1.5;color:#6e6b80;letter-spacing:0;text-align:left}
+.footer-bitando{margin-top:24px;padding:30px 18px 20px;background:#211d3b;color:#d8d4ec;text-align:center;font-size:13px;letter-spacing:0}
+.footer-logo{font-weight:850;letter-spacing:3px;color:#fff;font-size:17px}
+.footer-tagline{margin:6px 0 12px;color:#c8c1f5;font-size:13px}
+.footer-description{max-width:620px;margin:0 auto 15px;color:#d8d4ec;font-size:13px;line-height:1.6}
+.footer-credit{font-size:12px;color:#eeeafc;margin:10px 0 5px}
+.footer-ai{font-size:11px;color:#aaa3c8;margin:5px 0}
+.footer-links{display:flex;justify-content:center;gap:10px 20px;flex-wrap:wrap;margin:16px 0}
+.footer-links a,.footer-links button{color:#c8c1f5;text-decoration:none;font:inherit;font-size:12px;border:0;background:none;padding:0;cursor:pointer}
+.footer-links a:hover,.footer-links button:hover{text-decoration:underline}
+.footer-copy{font-size:10px;color:#aaa3c8;margin-top:14px}
+.about-bitando{max-width:620px;margin:18px auto 0;padding:13px 15px;background:#302a50;border:1px solid #49416d;border-radius:12px;font-size:12px;line-height:1.6;color:#e0dcf2;letter-spacing:0;text-align:left}
 .policy-overlay{position:fixed;inset:0;z-index:1100;background:#17142acc;display:none;align-items:center;justify-content:center;padding:15px}
 .policy-overlay.open{display:flex}
 .policy-box{max-width:520px;width:100%;background:#fff;border-radius:18px;padding:22px;box-shadow:0 18px 60px #17142a70}
@@ -221,9 +226,9 @@ summary{font-weight:700;cursor:pointer}
 
 <section class="panel experience" aria-labelledby="experienceTitle">
  <div class="kicker">Comunidad BITANDO</div>
- <h2 id="experienceTitle">TU EXPERIENCIA TAMBIÉN NOS AYUDA</h2>
- <p>¿Utilizaste Adivinanza Secreta en una actividad? Nos gustaría conocer tu experiencia. Tu participación es voluntaria.</p>
- <a class="btn" href="https://forms.gle/h1zbSNPUZLYs8AkT6" target="_blank" rel="noopener">Compartir mi experiencia</a>
+ <h2 id="experienceTitle">¿PROBASTE ESTA EXPERIENCIA?</h2>
+ <p>Tu opinión nos ayuda a seguir mejorando BITANDO.</p>
+ <a class="btn" href="https://forms.gle/h1zbSNPUZLYs8AkT6" target="_blank" rel="noopener">Compartir opinión docente</a>
 </section>
 
 </main>
@@ -247,15 +252,15 @@ summary{font-weight:700;cursor:pointer}
 </div>
 <footer class="footer-bitando">
  <div class="footer-logo">BITANDO</div>
- <div class="footer-tagline">Aprender. Crear. Jugar.</div>
- <div class="footer-credit">Una creación de <strong>ProfeLauvero</strong></div>
- <div class="footer-ai">Desarrollado con asistencia de herramientas de Inteligencia Artificial.</div>
+ <div class="footer-tagline">APRENDER · CREAR · JUGAR</div>
+ <div class="footer-description">Un espacio de recursos y aplicaciones educativas para aprender, crear y jugar con tecnologías digitales, programación y robótica.</div>
  <div class="footer-links">
   <a href="#sobre-bitando">Sobre BITANDO</a>
   <button type="button" id="openPolicyButton">Uso y reutilización</button>
-  <a href="https://www.youtube.com/@ProfeLauvero" target="_blank" rel="noopener">@ProfeLauvero</a>
-  <a href="https://forms.gle/h1zbSNPUZLYs8AkT6" target="_blank" rel="noopener">Compartir mi experiencia</a>
+  <a href="https://www.youtube.com/@ProfeLauvero" target="_blank" rel="noopener">YouTube · ProfeLauvero</a>
  </div>
+ <div class="footer-credit">Una creación de <strong>ProfeLauvero</strong></div>
+ <div class="footer-ai">Desarrollado con asistencia de herramientas de inteligencia artificial.</div>
  <div class="footer-copy">© BITANDO · ProfeLauvero</div>
  <div class="about-bitando" id="sobre-bitando"><strong>Sobre BITANDO</strong><br>Un espacio de recursos y aplicaciones educativas para aprender, crear y jugar con tecnologías digitales, programación y robótica.</div>
 </footer>
