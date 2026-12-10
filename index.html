@@ -127,6 +127,21 @@ summary{font-weight:700;cursor:pointer}
 .policy-box p{font-size:14px;line-height:1.55;color:#6e6b80}
 @media(max-width:520px){.wizard{padding:16px}.wizard-hero{align-items:flex-start}.wizard-hero img{width:112px}.wizard-content h2{font-size:22px}.transfer-window{width:125px}}
 
+
+/* =====================================================
+   COMUNIDAD BITANDO · ESTILOS DE COMPARTIR OPINIÓN
+   BLOQUE COMÚN: mantener igual en todas las aplicaciones.
+===================================================== */
+.bitando-feedback{width:min(100% - 32px,900px);margin:22px auto 14px;padding:28px 20px;background:#fff;border-radius:18px;box-shadow:0 5px 20px rgba(40,30,80,.07);text-align:center;color:#29243f}
+.bitando-feedback-label{margin:0 0 7px;color:#6650d9;font-size:.78rem;font-weight:800;letter-spacing:1.5px}
+.bitando-feedback h2{margin:0 0 12px;font-size:1.2rem;font-weight:800}
+.bitando-feedback p{margin:0 0 18px;color:#777486;font-size:.92rem;line-height:1.5}
+.bitando-feedback a{display:inline-block;padding:12px 20px;border-radius:10px;background:#6045d5;color:#fff;font-size:.9rem;font-weight:700;text-decoration:none;transition:background .2s,transform .2s}
+.bitando-feedback a:hover{background:#4d35bd;transform:translateY(-2px)}
+@media(max-width:600px){.bitando-feedback{padding:24px 16px;margin:18px auto 12px}}
+.footer-bitando{margin-top:0}
+/* FIN ESTILOS COMUNIDAD BITANDO */
+
 </style>
 </head>
 <body>
@@ -224,12 +239,19 @@ summary{font-weight:700;cursor:pointer}
   <div class="row" style="justify-content:flex-end;margin-top:20px"><button id="again" class="btn" type="button">Jugar otra vez</button></div>
 </section>
 
-<section class="panel experience" aria-labelledby="experienceTitle">
- <div class="kicker">Comunidad BITANDO</div>
- <h2 id="experienceTitle">¿PROBASTE ESTA EXPERIENCIA?</h2>
+
+<!-- =====================================================
+     COMUNIDAD BITANDO · COMPARTIR OPINIÓN
+     BLOQUE COMÚN: solo cambiar el enlace del formulario.
+===================================================== -->
+<section class="bitando-feedback" aria-label="Compartir opinión docente">
+ <div class="bitando-feedback-label">COMUNIDAD BITANDO</div>
+ <h2>¿PROBASTE ESTA EXPERIENCIA?</h2>
  <p>Tu opinión nos ayuda a seguir mejorando BITANDO.</p>
- <a class="btn" href="https://forms.gle/h1zbSNPUZLYs8AkT6" target="_blank" rel="noopener">Compartir opinión docente</a>
+ <a href="https://forms.gle/h1zbSNPUZLYs8AkT6" target="_blank" rel="noopener">Compartir opinión docente</a>
 </section>
+<!-- FIN BLOQUE COMUNIDAD BITANDO -->
+
 
 </main>
 
